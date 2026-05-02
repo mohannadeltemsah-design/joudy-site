@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Joudy 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins;
+background:radial-gradient(circle,#3b0a14,#0a0004);
+color:white;
+overflow:hidden;
+}
+
+/* INTRO */
+#intro{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+#intro button{
+padding:12px 22px;
+border:none;
+border-radius:25px;
+background:#b3123a;
+color:white;
+}
+
+/* SCROLL AREA */
+#main{
+display:none;
+height:100vh;
+overflow-y:auto;
+padding:20px;
+}
+
+/* FULL TEXT CARD */
+.card{
+max-width:800px;
+margin:auto;
+background:rgba(255,255,255,0.06);
+padding:22px;
+border-radius:20px;
+font-size:18px;
+line-height:2;
+white-space:pre-line;
+}
+
+/* QUESTION */
+.question{
+text-align:center;
+font-size:22px;
+margin-top:40px;
+}
+
+/* BUTTONS AT BOTTOM */
+.buttons{
+display:flex;
+justify-content:center;
+gap:15px;
+margin:20px 0 80px;
+}
+
+button{
+padding:12px 18px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.yes{background:#27ae60;color:white;}
+.no{background:#e74c3c;color:white;position:relative;}
+.maybe{background:#f1c40f;color:black;}
+
+/* FLOATING POPUPS */
+.float{
+position:fixed;
+font-size:22px;
+animation:rise 3s linear forwards;
+pointer-events:none;
+z-index:1;
+}
+
+@keyframes rise{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-120px);opacity:0;}
+}
+
+/* PHOTOS */
+.photo{
+position:fixed;
+width:80px;
+border-radius:12px;
+opacity:0;
+transition:1s;
+z-index:1;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<div id="intro">
+<h2>💖 Joudy 💖</h2>
+<button onclick="start()">Click Me</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<div class="card">
+
+My dearest joudy
+
+I’ve been thinking a lot about everything that happened between us, and I honestly don’t even know where to start except by saying I’m really sorry. I’m sorry for what I did, and I’m sorry for how it made you feel. I know I hurt you, and the worst part is that I hate myself for being the reason behind your pain. That was never my intention, not even for a second.
+
+You matter to me more than I sometimes manage to express, and I think that’s where I went wrong — I didn’t always show you the care and understanding you deserve. But please believe me when I say that my feelings for you were never the problem. I love you, and I love you deeply. You’re not just someone I care about — you’re someone who became a real part of my life, my thoughts, and honestly my heart.
+
+Being away from you like this doesn’t feel right. It feels like something is missing, like I’m not fully okay when we’re not good. I miss you — I miss your voice, I miss talking to you, I miss even the small things that I probably took for granted before. And now that I’ve had time to think, I realize even more how important you are to me.
+
+I don’t want this distance between us to become normal. I don’t want us to turn into strangers or even just “people who used to care.” That thought alone hurts me more than I can explain. I want us to be okay again, to find our way back to each other, and to fix what went wrong instead of letting it break us completely.
+
+I know I’m not perfect, and I know I make mistakes, but I also know that what I feel for you is real. You’re the one I want — not anyone else, not a replacement, not a distraction. Just you. Even with everything we go through, even with arguments or misunderstandings, I still choose you.
+
+I called you today because I missed you so much. Even hearing your voice, even for a short moment, reminded me of how much I care about you. I didn’t call to disturb you or to make things harder — I called because I couldn’t hold it in anymore. I just needed to hear you, because I miss you like crazy.
+
+Joujy, I’m not here to pressure you or force you into anything. I just want you to know the truth about how I feel. I love you. I care about you. And I really, truly hope we can find our way back to each other again.
+
+I love you, baby.
+
+</div>
+
+<div class="question">Do you forgive me? 💖</div>
+
+<div class="buttons">
+<button class="yes" onclick="yes()">Yes 💖</button>
+<button class="maybe" onclick="maybe()">Maybe 🤍</button>
+<button class="no" id="noBtn" onclick="no()">No 💔</button>
+</div>
+
+</div>
+
+<script>
+
+function start(){
+document.getElementById("intro").style.display="none";
+document.getElementById("main").style.display="block";
+document.getElementById("music").play();
+
+setInterval(popups,500);
+setInterval(photos,1500);
+}
+
+/* 💖 POPUPS */
+function popups(){
+let items=["💖","💋","😘","❤️","💞"];
+let e=document.createElement("div");
+e.className="float";
+e.innerHTML=items[Math.floor(Math.random()*items.length)];
+e.style.left=Math.random()*100+"vw";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),3000);
+}
+
+/* 📸 RANDOM SIDE PHOTOS (NOT BLOCKING TEXT) */
+let used=[];
+function photos(){
+
+let pics=["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg","photo6.jpg","photo7.jpg","photo8.jpg"];
+
+if(used.length===pics.length) used=[];
+
+let available=pics.filter(p=>!used.includes(p));
+let pick=available[Math.floor(Math.random()*available.length)];
+used.push(pick);
+
+let img=document.createElement("img");
+img.src=pick;
+img.className="photo";
+
+if(Math.random()<0.5){
+img.style.left=Math.random()*15+"vw";
+} else {
+img.style.left=(85+Math.random()*10)+"vw";
+}
+
+img.style.top=Math.random()*90+"vh";
+
+document.body.appendChild(img);
+
+setTimeout(()=>img.style.opacity="1",50);
+setTimeout(()=>img.style.opacity="0",2500);
+setTimeout(()=>img.remove(),3500);
+}
+
+/* ❌ NO MOVES */
+function no(){
+let b=document.getElementById("noBtn");
+b.style.left=Math.random()*80+"vw";
+b.style.top=Math.random()*80+"vh";
+b.style.position="fixed";
+}
+
+/* 🤍 MAYBE */
+let i=0;
+function maybe(){
+let msgs=[
+"Why not YES 💖",
+"Nope 😌",
+"nu uh 💀",
+"hell nah 😭",
+"click YES 😂",
+"YES gives love 💖"
+];
+alert(msgs[i%msgs.length]);
+i++;
+}
+
+/* 💚 YES KISS EXPLOSION */
+function yes(){
+
+let emojis=["💋","😘","💖","❤️","💞"];
+
+for(let i=0;i<90;i++){
+setTimeout(()=>{
+let e=document.createElement("div");
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+e.style.position="fixed";
+e.style.left=Math.random()*100+"vw";
+e.style.top=Math.random()*100+"vh";
+e.style.fontSize="24px";
+e.style.zIndex="9999";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),2000);
+},i*25);
+}
+
+}
+
+</script>
+
+</body>
+</html>
